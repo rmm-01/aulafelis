@@ -30,6 +30,9 @@ import com.aulanova.app.data.local.crearBaseDatos
 import com.aulanova.app.data.network.ktor.ManejoSesion
 import com.aulanova.app.data.network.ktor.crearAulaNovaHttpClient
 import com.aulanova.app.data.network.ktor.crearEngineOkHttp
+import com.aulanova.app.demo.DemoCanalChat
+import com.aulanova.app.demo.DemoEstadoConexion
+import com.aulanova.app.demo.crearDemoEngine
 import com.aulanova.app.ui.theme.ThemePreference
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -91,7 +94,9 @@ val moduloNucleo = module {
             colorDinamicoDisponible = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S,
         )
     }
-    single<EstadoConexion> { ConnectivityObserver(androidContext()) }
+    single<EstadoConexion> {
+        if (BuildConfig.DEMO) DemoEstadoConexion else ConnectivityObserver(androidContext())
+    }
     single<Portapapeles> { PortapapelesAndroid(androidContext()) }
     single<SuscripcionPush> { LocalTopicManager() }
     single<AccesosRapidos> { AccesosRapidosAndroid(androidContext()) }
@@ -99,12 +104,16 @@ val moduloNucleo = module {
     // WebSocket de Ktor. Reemplazo a `ChatHubManager` (libreria Java de Microsoft + RxJava3),
     // retirado tras validar esta implementacion en dispositivo contra Azure.
     single<CanalChat> {
-        ClienteSignalR(
-            cliente = get(),
-            baseUrl = BuildConfig.BASE_URL,
-            permisos = get(),
-            tokenActual = get<TokenStorage>()::getTokenSync,
-        )
+        if (BuildConfig.DEMO) {
+            DemoCanalChat()
+        } else {
+            ClienteSignalR(
+                cliente = get(),
+                baseUrl = BuildConfig.BASE_URL,
+                permisos = get(),
+                tokenActual = get<TokenStorage>()::getTokenSync,
+            )
+        }
     }
     single<LectorArchivos> { AndroidLectorArchivos(androidContext()) }
     single<VisorArchivos> { AndroidVisorArchivos(androidContext()) }
@@ -123,10 +132,14 @@ val moduloNucleo = module {
 val moduloRed = module {
     single {
         crearAulaNovaHttpClient(
-            engine = crearEngineOkHttp(
-                cacheDir = androidContext().cacheDir,
-                debug = BuildConfig.DEBUG,
-            ),
+            engine = if (BuildConfig.DEMO) {
+                crearDemoEngine()
+            } else {
+                crearEngineOkHttp(
+                    cacheDir = androidContext().cacheDir,
+                    debug = BuildConfig.DEBUG,
+                )
+            },
             baseUrl = BuildConfig.BASE_URL,
             // Referencias a método y no las clases: al cliente le basta *leer* el valor, y así
             // `crearAulaNovaHttpClient` no depende de dónde se guarda.

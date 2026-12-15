@@ -4,6 +4,26 @@ App **Android** de **gestión académica** para instituciones educativas, escrit
 
 Proyecto de portafolio con marca genérica, arquitectura propia y sin datos ni servicios de una institución real.
 
+## Vista rápida
+
+![Navegación de AulaNova](docs/demo.gif)
+
+_GIF capturado desde el emulador Android con el modo demo (`-PAULANOVA_DEMO=true`)._
+
+### Capturas
+
+| Onboarding | Inicio de sesión | Inicio · Estudiante |
+|---|---|---|
+| <img src="docs/screenshots/00-onboarding.png" width="240" alt="Onboarding"> | <img src="docs/screenshots/01-login.png" width="240" alt="Login"> | <img src="docs/screenshots/02-home-estudiante.png" width="240" alt="Inicio del estudiante"> |
+| **Inicio · Profesor** | **Inicio · Director** | **Asistencia** |
+| <img src="docs/screenshots/09-home-profesor.png" width="240" alt="Inicio del profesor"> | <img src="docs/screenshots/10-home-director.png" width="240" alt="Inicio del director"> | <img src="docs/screenshots/03-asistencia.png" width="240" alt="Asistencia"> |
+| **Calificaciones** | **Horario** | **Contenido del curso** |
+| <img src="docs/screenshots/04-calificaciones.png" width="240" alt="Calificaciones"> | <img src="docs/screenshots/05-horario.png" width="240" alt="Horario"> | <img src="docs/screenshots/06-contenido.png" width="240" alt="Contenido del curso"> |
+| **Mensajería** | **Conversación** | |
+| <img src="docs/screenshots/07-mensajeria.png" width="240" alt="Mensajería"> | <img src="docs/screenshots/08-chat.png" width="240" alt="Conversación"> | |
+
+Todas las capturas usan datos ficticios generados por el modo demo; no hay información de una institución real.
+
 ## Funcionalidades
 
 - Autenticación con JWT, refresh, sesiones activas y recuperación de contraseña.
@@ -32,12 +52,16 @@ Proyecto de portafolio con marca genérica, arquitectura propia y sin datos ni s
 | Fechas | kotlinx-datetime |
 | Testing | JUnit4 + MockK + Turbine + Ktor MockEngine |
 
-## Estructura
+## Arquitectura
+
+![Arquitectura de AulaNova](docs/arquitectura.svg)
 
 | Módulo | Contenido |
 |---|---|
 | `:shared` | Dominio, DTOs, API, sesión, Room, ViewModels, pantallas Compose, tema, navegación y `App.kt` |
 | `:app` | `MainActivity`, `AulaNovaApp`, Koin Android, servicios de plataforma, widget y recursos Android |
+
+La app consume una API REST y un hub SignalR mediante Ktor. La URL base entra por configuración de Gradle; la implementación concreta del backend no forma parte de este repositorio de portafolio.
 
 ## Cómo correrlo
 
@@ -62,12 +86,27 @@ La app cliente espera una API compatible configurada por URL base. Por defecto a
 
 En un dispositivo físico usa la IP de tu máquina o una URL HTTPS de tu backend (`-PAULANOVA_API_URL=https://tu-api.example/`). El backend no forma parte de este repositorio de portafolio; las pruebas unitarias usan mocks y no requieren servidor.
 
+### Modo demo sin backend
+
+Para probar la app completa y generar capturas sin levantar un servidor:
+
+```bash
+./gradlew assembleDebug -PAULANOVA_DEMO=true
+```
+
+En ese build:
+
+- `com.aulanova.app.demo.DemoBackend` responde en memoria con datos ficticios a través de Ktor `MockEngine`; no hay llamadas de red reales.
+- Cualquier DNI y contraseña no vacíos inician sesión. El rol seleccionado en el login define el perfil y el home: por ejemplo `70000001 / demo1234` como Estudiante, `70000002 / demo1234` como Profesor y `70000003 / demo1234` como Director.
+- El canal de mensajería se sustituye por una implementación local sin WebSocket y el indicador de conexión asume conectividad.
+- Sin `-PAULANOVA_DEMO=true` el APK usa el cliente HTTP normal y la URL configurada; el backend simulado queda inactivo.
+
 ## Notas de portafolio
 
 - No hay credenciales, claves de firma, `google-services.json` ni historial de un entorno real.
 - Se retiró el push remoto de terceros; `LocalTopicManager` implementa la interfaz de suscripciones en memoria y las constantes de deep links quedan listas para conectar un proveedor propio.
 - La URL base es configurable por Gradle y no está atada a ningún dominio de terceros.
-- El ícono y el tema visual son genéricos de AulaNova.
+- El ícono, la paleta azul y el tema visual son genéricos de AulaNova.
 
 ## Licencia
 

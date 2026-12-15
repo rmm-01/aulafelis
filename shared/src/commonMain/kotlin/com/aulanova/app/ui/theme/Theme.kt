@@ -11,10 +11,10 @@ import androidx.compose.ui.text.font.FontFamily
 private val Color_Outline_Subtle = AulaNovaDarkOutlineSubtle
 
 private val AulaNovaLightColorScheme = lightColorScheme(
-    primary                = AulaNovaGreen,
+    primary                = AulaNovaBlue,
     onPrimary              = AulaNovaOnPrimary,
     primaryContainer       = AulaNovaLightPrimaryContainer,
-    onPrimaryContainer     = AulaNovaGreenDark,
+    onPrimaryContainer     = AulaNovaBlueDark,
 
     secondary              = AulaNovaNavy,
     onSecondary            = AulaNovaOnPrimary,
@@ -41,10 +41,10 @@ private val AulaNovaLightColorScheme = lightColorScheme(
 )
 
 private val AulaNovaDarkColorScheme = darkColorScheme(
-    primary                = AulaNovaGreenLight,
+    primary                = AulaNovaBlueLight,
     onPrimary              = AulaNovaOnPrimary,
-    primaryContainer       = AulaNovaGreenContainer,
-    onPrimaryContainer     = AulaNovaGreenLight,
+    primaryContainer       = AulaNovaBlueContainer,
+    onPrimaryContainer     = AulaNovaBlueLight,
 
     secondary              = AulaNovaNavyLight,
     onSecondary            = AulaNovaOnPrimary,

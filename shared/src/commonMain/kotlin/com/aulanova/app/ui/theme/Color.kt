@@ -2,15 +2,16 @@ package com.aulanova.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ─── Brand aulanova.com ──────────────────────────────────────────────────────────
-// Extraídos del logo: verde (#5CAD2A), azul navy (#1B3F75), amarillo (#F5C518)
+// ─── Brand AulaNova ───────────────────────────────────────────────────────────
+// Paleta tomada del logo: azul (#2F80ED / #449EF0), azul navy y amarillo.
+// Sin verdes de marca: el acento principal es el azul del logo.
 
-val AulaNovaGreen        = Color(0xFF5CAD2A)  // verde logo — "aulanova" circular + ".com"
-val AulaNovaGreenLight   = Color(0xFF7CC84A)  // variante más clara para dark theme
-val AulaNovaGreenDark    = Color(0xFF3D7A1A)  // variante oscura / pressed
-val AulaNovaGreenContainer = Color(0xFF1A3A0A) // contenedor en dark theme
+val AulaNovaBlue         = Color(0xFF2F80ED)  // azul logo — acento principal
+val AulaNovaBlueLight    = Color(0xFF449EF0)  // azul logo claro para dark theme
+val AulaNovaBlueDark     = Color(0xFF1A5BB8)  // variante oscura / pressed
+val AulaNovaBlueContainer = Color(0xFF102B4D) // contenedor en dark theme
 
-val AulaNovaNavy         = Color(0xFF1B3F75)  // azul navy — letras "aulanova"
+val AulaNovaNavy         = Color(0xFF1B3F75)  // azul navy — secundario
 val AulaNovaNavyLight    = Color(0xFF4A6FA5)  // variante clara
 val AulaNovaNavyContainer = Color(0xFF0D2040) // contenedor en dark theme
 
@@ -33,7 +34,7 @@ val AulaNovaOnSurfaceVariant = Color(0xFF9E9E9E)
 // ══════════════════════════════════════════════════════════════════════════════
 //
 //  Antes había ~20 constantes planas nombradas por color (`AulaNovaStatusGreen`) que
-//  servían a varios significados a la vez: el mismo verde era "asistió", "activo"
+//  servían a varios significados a la vez: el mismo color era "asistió", "activo"
 //  y "nota aprobatoria". Cambiar uno obligaba a cambiarlos todos.
 //
 //  Estos objetos nombran el **rol** del color. Los alias planos de más abajo se
@@ -42,7 +43,7 @@ val AulaNovaOnSurfaceVariant = Color(0xFF9E9E9E)
 
 /** Estado de una marca de asistencia (estudiante o profesor). */
 object EstadoAsistencia {
-    val presente     = Color(0xFF4CAF50)
+    val presente     = Color(0xFF2F80ED)
     val tardanza     = Color(0xFFFF9800)
     val tardanzaCurso = Color(0xFFFFA000)  // ámbar — asistencia por curso
     val falta        = Color(0xFFF44336)
@@ -65,8 +66,8 @@ object EstadoAsistencia {
 
 /** Escala vigesimal peruana usada en calificaciones. */
 object EscalaNotas {
-    val logrado  = Color(0xFF4CAF50)  // ≥ 17
-    val proceso  = Color(0xFF2196F3)  // 11 – 16
+    val logrado  = Color(0xFF2F80ED)  // ≥ 17
+    val proceso  = Color(0xFF00A6C7)  // 11 – 16
     val inicio   = Color(0xFFFF9800)  // 8 – 10
     val critico  = Color(0xFFF44336)  // < 8
 
@@ -82,7 +83,7 @@ object EscalaNotas {
 /** Cola de sincronización offline (outbox y gaps de asistencia). */
 object EstadoSync {
     val pendiente = Color(0xFF1565C0)
-    val enviado   = Color(0xFF2E7D32)
+    val enviado   = Color(0xFF2F80ED)
     val fallido   = Color(0xFFFF6F00)
 }
 
@@ -99,7 +100,7 @@ object ColorRol {
     val asistente    = Color(0xFF1976D2)
     val promotor     = Color(0xFFF57C00)
     val coordinador  = Color(0xFF0097A7)
-    val profesor     = Color(0xFF388E3C)
+    val profesor     = Color(0xFF2F80ED)
     val estudiante   = Color(0xFF5D4037)
     val apoderado    = Color(0xFF455A64)
 }
@@ -141,7 +142,7 @@ val AulaNovaStatusFallback    = Color.Gray           // fallback sin estado
 val AulaNovaDarkOutlineSubtle = Color(0xFF3A3A3A)  // outline sutil dark theme
 
 // ─── Light theme ──────────────────────────────────────────────────────────
-val AulaNovaLightPrimaryContainer    = Color(0xFFD4EDCC)
+val AulaNovaLightPrimaryContainer    = Color(0xFFD9E9FF)
 val AulaNovaLightSecondaryContainer  = Color(0xFFD6E3F5)
 val AulaNovaLightTertiaryContainer   = Color(0xFFFFF3CC)
 val AulaNovaLightOnTertiaryContainer = Color(0xFF3D3000)

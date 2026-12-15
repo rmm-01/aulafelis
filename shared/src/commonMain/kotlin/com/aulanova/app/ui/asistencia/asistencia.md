@@ -31,7 +31,7 @@ fun fixDayOfWeek(dbValue: Int): Int = if (dbValue == 7) 0 else dbValue
 ## Colores de estado (toda la app)
 
 ```kotlin
-"A" → Color(0xFF4CAF50)  // verde   — Asistió
+"A" → Color(0xFF2F80ED)  // azul    — Asistió
 "T" → Color(0xFFFF9800)  // naranja — Tardanza
 "F" → Color(0xFFF44336)  // rojo    — Falta
 "J" → Color(0xFF9C27B0)  // violeta — Justificado

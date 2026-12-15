@@ -327,7 +327,7 @@ private fun KpiTile(
             if (delta != null) {
                 Spacer(Modifier.height(2.dp))
                 val color = when (deltaPositivo) {
-                    true -> Color(0xFF2E7D32)
+                    true -> Color(0xFF2F80ED)
                     false -> Color(0xFFC62828)
                     null -> MaterialTheme.colorScheme.onSurfaceVariant
                 }

@@ -58,6 +58,8 @@ class MensajeriaViewModel(
 
     /** Preselección al entrar desde "Escribir a mi profesor" en Horario (paridad con web). */
     val profesorPreseleccionado: String? = savedStateHandle.get<String>("profesorNombre")
+        // La pestaña inferior navega a `profesorNombre=` (vacío), no a null.
+        ?.takeIf { it.isNotBlank() }
         // `plusIsSpace = true` no es un detalle: `NavRoutes.mensajeria()` codifica con
         // `java.net.URLEncoder`, que escribe los espacios como `+`. Sin el flag, "Juan Perez"
         // llegaria como "Juan+Perez".

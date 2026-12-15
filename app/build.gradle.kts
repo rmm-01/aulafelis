@@ -19,6 +19,11 @@ val apiUrl = providers.gradleProperty("AULANOVA_API_URL")
     .get()
     .let { if (it.endsWith("/")) it else "$it/" }
 
+/** Activa el backend simulado en memoria: ./gradlew assembleDebug -PAULANOVA_DEMO=true */
+val modoDemo = providers.gradleProperty("AULANOVA_DEMO")
+    .map { it.equals("true", ignoreCase = true) }
+    .getOrElse(false)
+
 /** Credenciales de firma opcionales para release (keystore.properties está ignorado por git). */
 val propiedadesFirma = rootProject.file("keystore.properties")
     .takeIf { it.exists() }
@@ -38,6 +43,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "BASE_URL", "\"$apiUrl\"")
+        buildConfigField("boolean", "DEMO", modoDemo.toString())
     }
 
     signingConfigs {
@@ -54,12 +60,14 @@ android {
     buildTypes {
         debug {
             buildConfigField("String", "BASE_URL", "\"$apiUrl\"")
+            buildConfigField("boolean", "DEMO", modoDemo.toString())
         }
         release {
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             buildConfigField("String", "BASE_URL", "\"$apiUrl\"")
+            buildConfigField("boolean", "DEMO", modoDemo.toString())
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -120,6 +128,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.mock)
     implementation(libs.ktor.client.content.negotiation)
     implementation(libs.ktor.serialization.json)
     implementation(libs.ktor.client.logging)
