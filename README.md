@@ -1,4 +1,4 @@
-# AulaNova
+# AulaFelis
 
 App **Android** de **gestión académica** para instituciones educativas, escrita con **Kotlin Multiplatform + Compose Multiplatform**. El foco del proyecto es Android; el módulo `:shared` concentra la lógica multiplataforma para mantener el código desacoplado de la plataforma.
 
@@ -6,9 +6,9 @@ Proyecto de portafolio con marca genérica, arquitectura propia y sin datos ni s
 
 ## Vista rápida
 
-![Navegación de AulaNova](docs/demo.gif)
+![Navegación de AulaFelis](docs/demo.gif)
 
-_GIF capturado desde el emulador Android con el modo demo (`-PAULANOVA_DEMO=true`)._
+_GIF capturado desde el emulador Android con el modo demo (`-PAULAFELIS_DEMO=true`)._
 
 ### Capturas
 
@@ -23,6 +23,13 @@ _GIF capturado desde el emulador Android con el modo demo (`-PAULANOVA_DEMO=true
 | <img src="docs/screenshots/07-mensajeria.png" width="240" alt="Mensajería"> | <img src="docs/screenshots/08-chat.png" width="240" alt="Conversación"> | |
 
 Todas las capturas usan datos ficticios generados por el modo demo; no hay información de una institución real.
+
+## Descargar demo (Android)
+
+[Última release](https://github.com/rmm-01/aulafelis/releases/latest)
+
+- **`AulaFelis-1.1.0-demo.apk`**: APK de demostración para Android 8+ (minSdk 26), compilado con `-PAULAFELIS_DEMO=true`. No requiere backend, API keys ni conexión externa.
+- Es un APK firmado con clave de depuración; Android puede pedir permitir la instalación de aplicaciones desconocidas. Todos los datos son ficticios.
 
 ## Funcionalidades
 
@@ -54,12 +61,12 @@ Todas las capturas usan datos ficticios generados por el modo demo; no hay infor
 
 ## Arquitectura
 
-![Arquitectura de AulaNova](docs/arquitectura.svg)
+![Arquitectura de AulaFelis](docs/arquitectura.svg)
 
 | Módulo | Contenido |
 |---|---|
 | `:shared` | Dominio, DTOs, API, sesión, Room, ViewModels, pantallas Compose, tema, navegación y `App.kt` |
-| `:app` | `MainActivity`, `AulaNovaApp`, Koin Android, servicios de plataforma, widget y recursos Android |
+| `:app` | `MainActivity`, `AulaFelisApp`, Koin Android, servicios de plataforma, widget y recursos Android |
 
 La app consume una API REST y un hub SignalR mediante Ktor. La URL base entra por configuración de Gradle; la implementación concreta del backend no forma parte de este repositorio de portafolio.
 
@@ -81,32 +88,32 @@ Requisitos: Android Studio reciente, JDK 17, Android SDK 37 (compileSdk) y minSd
 La app cliente espera una API compatible configurada por URL base. Por defecto apunta al host del emulador:
 
 ```bash
-./gradlew assembleDebug -PAULANOVA_API_URL=http://10.0.2.2:5090/
+./gradlew assembleDebug -PAULAFELIS_API_URL=http://10.0.2.2:5090/
 ```
 
-En un dispositivo físico usa la IP de tu máquina o una URL HTTPS de tu backend (`-PAULANOVA_API_URL=https://tu-api.example/`). El backend no forma parte de este repositorio de portafolio; las pruebas unitarias usan mocks y no requieren servidor.
+En un dispositivo físico usa la IP de tu máquina o una URL HTTPS de tu backend (`-PAULAFELIS_API_URL=https://tu-api.example/`). El backend no forma parte de este repositorio de portafolio; las pruebas unitarias usan mocks y no requieren servidor.
 
 ### Modo demo sin backend
 
 Para probar la app completa y generar capturas sin levantar un servidor:
 
 ```bash
-./gradlew assembleDebug -PAULANOVA_DEMO=true
+./gradlew assembleDebug -PAULAFELIS_DEMO=true
 ```
 
 En ese build:
 
-- `com.aulanova.app.demo.DemoBackend` responde en memoria con datos ficticios a través de Ktor `MockEngine`; no hay llamadas de red reales.
+- `com.aulafelis.app.demo.DemoBackend` responde en memoria con datos ficticios a través de Ktor `MockEngine`; no hay llamadas de red reales.
 - Cualquier DNI y contraseña no vacíos inician sesión. El rol seleccionado en el login define el perfil y el home: por ejemplo `70000001 / demo1234` como Estudiante, `70000002 / demo1234` como Profesor y `70000003 / demo1234` como Director.
 - El canal de mensajería se sustituye por una implementación local sin WebSocket y el indicador de conexión asume conectividad.
-- Sin `-PAULANOVA_DEMO=true` el APK usa el cliente HTTP normal y la URL configurada; el backend simulado queda inactivo.
+- Sin `-PAULAFELIS_DEMO=true` el APK usa el cliente HTTP normal y la URL configurada; el backend simulado queda inactivo.
 
 ## Notas de portafolio
 
 - No hay credenciales, claves de firma, `google-services.json` ni historial de un entorno real.
 - Se retiró el push remoto de terceros; `LocalTopicManager` implementa la interfaz de suscripciones en memoria y las constantes de deep links quedan listas para conectar un proveedor propio.
 - La URL base es configurable por Gradle y no está atada a ningún dominio de terceros.
-- El ícono, la paleta azul y el tema visual son genéricos de AulaNova.
+- El ícono, la paleta azul y el tema visual son genéricos de AulaFelis.
 
 ## Licencia
 

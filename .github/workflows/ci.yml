@@ -1,4 +1,4 @@
-name: AulaNova CI
+name: AulaFelis CI
 
 on:
   push:

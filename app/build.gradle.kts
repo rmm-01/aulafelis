@@ -11,16 +11,16 @@ plugins {
 
 /**
  * URL base de la API configurable por propiedad Gradle:
- *   ./gradlew assembleDebug -PAULANOVA_API_URL=https://mi-backend.example/
+ *   ./gradlew assembleDebug -PAULAFELIS_API_URL=https://mi-backend.example/
  * Por defecto apunta al host del emulador Android (10.0.2.2:5090).
  */
-val apiUrl = providers.gradleProperty("AULANOVA_API_URL")
+val apiUrl = providers.gradleProperty("AULAFELIS_API_URL")
     .orElse("http://10.0.2.2:5090/")
     .get()
     .let { if (it.endsWith("/")) it else "$it/" }
 
-/** Activa el backend simulado en memoria: ./gradlew assembleDebug -PAULANOVA_DEMO=true */
-val modoDemo = providers.gradleProperty("AULANOVA_DEMO")
+/** Activa el backend simulado en memoria: ./gradlew assembleDebug -PAULAFELIS_DEMO=true */
+val modoDemo = providers.gradleProperty("AULAFELIS_DEMO")
     .map { it.equals("true", ignoreCase = true) }
     .getOrElse(false)
 
@@ -30,15 +30,15 @@ val propiedadesFirma = rootProject.file("keystore.properties")
     ?.let { archivo -> Properties().apply { archivo.inputStream().use(::load) } }
 
 android {
-    namespace = "com.aulanova.app"
+    namespace = "com.aulafelis.app"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.aulanova.app"
+        applicationId = "com.aulafelis.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

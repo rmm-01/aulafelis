@@ -9,7 +9,7 @@ plugins {
 
 kotlin {
     androidLibrary {
-        namespace = "com.aulanova.app.shared"
+        namespace = "com.aulafelis.app.shared"
         compileSdk = 37
         minSdk = 26
 
@@ -111,7 +111,7 @@ kotlin {
             // preferencias. Quien las construye (el grafo de Koin, en `:app`) necesita el tipo.
             api(libs.androidx.datastore.preferences.core)
 
-            // `api` porque `AulaNovaDatabase` y los DAO aparecen en firmas publicas: el grafo de Koin
+            // `api` porque `AulaFelisDatabase` y los DAO aparecen en firmas publicas: el grafo de Koin
             // en `:app` construye la base y saca los DAO de ella.
             api(libs.room.runtime)
             api(libs.androidx.sqlite)
@@ -133,11 +133,11 @@ kotlin {
 
 /**
  * El paquete del objeto `Res` que genera CMP. Sin esto sale de `namespace` + `.generated
- * .resources`, que aqui seria `com.aulanova.app.shared.generated.resources` — un paquete
+ * .resources`, que aqui seria `com.aulafelis.app.shared.generated.resources` — un paquete
  * que no coincide con el resto del modulo.
  */
 compose.resources {
-    packageOfResClass = "com.aulanova.app.recursos"
+    packageOfResClass = "com.aulafelis.app.recursos"
     publicResClass = true
 }
 

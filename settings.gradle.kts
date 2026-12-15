@@ -23,6 +23,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AulaNova"
+rootProject.name = "AulaFelis"
 include(":app")
 include(":shared")

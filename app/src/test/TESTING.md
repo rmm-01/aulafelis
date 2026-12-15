@@ -1,4 +1,4 @@
-# Guía de Testing — AulaNova
+# Guía de Testing — AulaFelis
 
 ## Stack
 
@@ -114,15 +114,15 @@ Hilt fallaba al compilar; Koin resuelve en runtime. `ModulosKoinTest` recupera e
 temprana, pero solo si se usa la API correcta:
 
 ```kotlin
-moduloAulaNova.verify(extraTypes = tiposDeEntorno)   // ✅ inspecciona constructores por reflexión
-checkModules { modules(moduloAulaNova) }             // ❌ EJECUTA cada lambda → abre Room, arma el HttpClient
+moduloAulaFelis.verify(extraTypes = tiposDeEntorno)   // ✅ inspecciona constructores por reflexión
+checkModules { modules(moduloAulaFelis) }             // ❌ EJECUTA cada lambda → abre Room, arma el HttpClient
 ```
 
 Dos trampas más:
 
 - **Verificar la raíz compuesta, no los módulos sueltos.** `moduloRed` no declara `TokenStorage`;
   aislado falla con `MissingKoinDefinitionException`. `verifyAll` sobre una `List<Module>` también
-  los mira por separado — hay que verificar `moduloAulaNova`, que los compone con `includes()`.
+  los mira por separado — hay que verificar `moduloAulaFelis`, que los compone con `includes()`.
 - **`extraTypes` es lo que entra al grafo desde fuera**: `Context` (lo pone `androidContext()`),
   `HttpClientEngine`, `SavedStateHandle`, `DataStore` y `AlmacenClaveValor`. Los dos últimos son los almacenes de disco: los fabrica la propia lambda del
   `single`, y no pueden declararse en el grafo porque cada grupo es un mismo tipo apuntando a
@@ -188,7 +188,7 @@ RespuestaApi.exito(ApiResponse(data = ...))
 | `HorarioOfflineRepository` | `data/repository/HorarioOfflineRepositoryTest.kt` | 7 |
 | `HorarioViewModel` | `ui/horario/HorarioViewModelTest.kt` | 15 |
 | `ContratoKtor` (262 endpoints) | `data/network/ktor/ContratoKtorTest.kt` | 2 |
-| `AulaNovaHttpClient` | `data/network/ktor/AulaNovaHttpClientTest.kt` | 13 |
+| `AulaFelisHttpClient` | `data/network/ktor/AulaFelisHttpClientTest.kt` | 13 |
 | `LoginViewModel` | `ui/auth/LoginViewModelTest.kt` | 17 |
 | `MensajeriaViewModel` | `ui/mensajeria/MensajeriaViewModelTest.kt` | 13 |
 | `ProfesorAsistenciaSalonesViewModel` | `ui/asistencia/ProfesorAsistenciaSalonesViewModelTest.kt` | 6 |
@@ -225,7 +225,7 @@ RespuestaApi.exito(ApiResponse(data = ...))
 | `PermisosRepositoryImpl` | `data/repository/PermisosRepositoryImplTest.kt` | 9 |
 | `elegirAccesosRapidos` (accesos del launcher) | `core/accesos/AccesosRapidosTest.kt` | 4 |
 | `pestanasPara` / `pestanaActiva` (barra inferior) | `ui/navegacion/PestanasInferioresTest.kt` | 4 |
-| `cargarEstadoMiDia` (widget "Hoy en AulaNova") | `widget/MiDiaWidgetTest.kt` | 5 |
+| `cargarEstadoMiDia` (widget "Hoy en AulaFelis") | `widget/MiDiaWidgetTest.kt` | 5 |
 | `NoLeidosMensajes` (insignia de Mensajes) | `ui/navegacion/NoLeidosMensajesTest.kt` | 4 |
 | `CacheRespuestas` + `haceCuanto` (sin conexión) | `data/repository/CacheRespuestasTest.kt` | 6 |
 | `DatosLocales` (borrado entre usuarios) | `data/repository/DatosLocalesTest.kt` | 2 |

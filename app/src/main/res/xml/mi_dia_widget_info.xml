@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget "Hoy en AulaNova". updatePeriodMillis = 30 min, el mínimo que respeta Android; además la app
+<!-- Widget "Hoy en AulaFelis". updatePeriodMillis = 30 min, el mínimo que respeta Android; además la app
      lo refresca al pasar a segundo plano (MainActivity.onStop). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_mi_dia_descripcion"

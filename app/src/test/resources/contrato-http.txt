@@ -56,10 +56,10 @@ AsistenciaApi.getAsistenciaGradoDirector	GET	api/consultaasistencia/director/gra
 AsistenciaApi.getAsistenciaGradoProfesor	GET	api/consultaasistencia/profesor/grado	 QUERY:grado QUERY:seccion QUERY:mes QUERY:anio -> Response<ApiResponse<List<EstudianteAsistenciaDto>>>
 AsistenciaApi.getAsistenciaHijo	GET	api/consultaasistencia/apoderado/hijo/{estudianteId}/asistencias	 PATH:estudianteId QUERY:mes QUERY:anio -> Response<ApiResponse<ResumenAsistenciaDto>>
 AsistenciaApi.getEstadisticasDia	GET	api/consultaasistencia/director/estadisticas	 QUERY:fecha -> Response<ApiResponse<EstadisticasDiaDto>>
-AsistenciaApi.getEstadisticasMultiRol	GET	api/consultaasistencia/director/estadisticas-multi-rol	 QUERY:fecha QUERY:incluirSalones -> Response<ApiResponse<com.aulanova.app.data.network.dto.asistencia.EstadisticasMultiRolDiaDto>>
+AsistenciaApi.getEstadisticasMultiRol	GET	api/consultaasistencia/director/estadisticas-multi-rol	 QUERY:fecha QUERY:incluirSalones -> Response<ApiResponse<com.aulafelis.app.data.network.dto.asistencia.EstadisticasMultiRolDiaDto>>
 AsistenciaApi.getHijosApoderado	GET	api/consultaasistencia/apoderado/hijos	 -> Response<ApiResponse<List<HijoApoderadoDto>>>
-AsistenciaApi.getMiAsistenciaProfesorDia	GET	api/consultaasistencia/profesor/me/dia	 QUERY:fecha -> Response<ApiResponse<com.aulanova.app.data.network.dto.asistencia.AsistenciaProfesorDto>>
-AsistenciaApi.getMiAsistenciaProfesorMes	GET	api/consultaasistencia/profesor/me/mes	 QUERY:mes QUERY:anio -> Response<ApiResponse<com.aulanova.app.data.network.dto.asistencia.AsistenciaProfesorDto>>
+AsistenciaApi.getMiAsistenciaProfesorDia	GET	api/consultaasistencia/profesor/me/dia	 QUERY:fecha -> Response<ApiResponse<com.aulafelis.app.data.network.dto.asistencia.AsistenciaProfesorDto>>
+AsistenciaApi.getMiAsistenciaProfesorMes	GET	api/consultaasistencia/profesor/me/mes	 QUERY:mes QUERY:anio -> Response<ApiResponse<com.aulafelis.app.data.network.dto.asistencia.AsistenciaProfesorDto>>
 AsistenciaApi.getMisAsistenciasEstudiante	GET	api/consultaasistencia/estudiante/mis-asistencias	 QUERY:mes QUERY:anio -> Response<ApiResponse<ResumenAsistenciaDto>>
 AsistenciaApi.getProfesoresDirector	GET	api/consultaasistencia/director/profesores	 -> Response<ApiResponse<List<ProfesorSedeDto>>>
 AsistenciaApi.getReporteAsistencia	GET	api/ReportesAsistencia/datos	 QUERY:filtro QUERY:rango QUERY:fecha QUERY:salones QUERY:tipoPersona QUERY:bimestreId -> Response<ApiResponse<ReporteFiltradoAsistenciaDto>>

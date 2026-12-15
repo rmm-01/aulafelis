@@ -5,8 +5,8 @@
 #
 # Medido: al quitar esta regla R8 borró 27 `$$serializer`, entre ellos `EstudianteDiaDto` y
 # `ConsultaAsistenciaResponse`, que la app usa a diario. Habría fallado **solo en release**.
--keep class com.aulanova.app.data.network.dto.** { *; }
--keep class com.aulanova.app.data.network.extensions.** { *; }
+-keep class com.aulafelis.app.data.network.dto.** { *; }
+-keep class com.aulafelis.app.data.network.extensions.** { *; }
 
 # ──── Genéricos y anotaciones ────
 # Signature es imprescindible para kotlinx.serialization: sin ella `ApiResponse<T>` pierde su
