@@ -1,6 +1,6 @@
 # AulaNova
 
-App móvil de **gestión académica** para instituciones educativas, escrita en **Kotlin Multiplatform + Compose Multiplatform**. El target publicado es **Android**; la capa compartida (`:shared`) también declara iOS en Kotlin/Native, aunque su compilación requiere macOS.
+App **Android** de **gestión académica** para instituciones educativas, escrita con **Kotlin Multiplatform + Compose Multiplatform**. El foco del proyecto es Android; el módulo `:shared` concentra la lógica multiplataforma para mantener el código desacoplado de la plataforma.
 
 Proyecto de portafolio con marca genérica, arquitectura propia y sin datos ni servicios de una institución real.
 
