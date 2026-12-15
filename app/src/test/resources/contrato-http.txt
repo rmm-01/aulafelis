@@ -1,0 +1,299 @@
+# Contrato HTTP generado desde las interfaces Retrofit.
+# Formato: Interfaz.metodo | VERBO | path | parametros -> tipo de retorno
+# 262 endpoints. Regenerar con scripts/contrato-http.awk.
+#
+AdministracionApi.actualizarApoderado	PUT	api/administracion/apoderados/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.actualizarDirector	PUT	api/administracion/directores/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.actualizarEstudiante	PUT	api/administracion/estudiantes/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.actualizarProfesor	PUT	api/administracion/profesores/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.asignarApoderado	POST	api/administracion/apoderados/asignar-estudiante	 BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.crearApoderado	POST	api/administracion/apoderados/crear	 BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.crearDirector	POST	api/administracion/directores/crear	 BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.crearEstudiante	POST	api/administracion/estudiantes/crear	 BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.crearProfesor	POST	api/administracion/profesores/crear	 BODY -> Response<ApiResponse<Unit>>
+AdministracionApi.desasignarApoderado	DELETE	api/administracion/apoderados/{apoderadoId}/estudiante/{estudianteId}	 PATH:apoderadoId PATH:estudianteId -> Response<ApiResponse<Unit>>
+AdministracionApi.eliminarApoderado	DELETE	api/administracion/apoderados/{id}/eliminar	 PATH:id -> Response<ApiResponse<Unit>>
+AdministracionApi.eliminarDirector	DELETE	api/administracion/directores/{id}/eliminar	 PATH:id -> Response<ApiResponse<Unit>>
+AdministracionApi.eliminarEstudiante	DELETE	api/administracion/estudiantes/{id}/eliminar	 PATH:id -> Response<ApiResponse<Unit>>
+AdministracionApi.eliminarProfesor	DELETE	api/administracion/profesores/{id}/eliminar	 PATH:id -> Response<ApiResponse<Unit>>
+AdministracionApi.getApoderado	GET	api/administracion/apoderados/{id}	 PATH:id -> Response<ApiResponse<ApoderadoListaDto>>
+AdministracionApi.getDirector	GET	api/administracion/directores/{id}	 PATH:id -> Response<ApiResponse<DirectorListaDto>>
+AdministracionApi.getEstudiante	GET	api/administracion/estudiantes/{id}	 PATH:id -> Response<ApiResponse<EstudianteListaDto>>
+AdministracionApi.getProfesor	GET	api/administracion/profesores/{id}	 PATH:id -> Response<ApiResponse<ProfesorListaDto>>
+AdministracionApi.listarApoderados	GET	api/administracion/apoderados/listar	 -> Response<ApiResponse<List<ApoderadoListaDto>>>
+AdministracionApi.listarDirectores	GET	api/administracion/directores/listar	 -> Response<ApiResponse<List<DirectorListaDto>>>
+AdministracionApi.listarEstudiantes	GET	api/administracion/estudiantes/listar	 QUERY:grado QUERY:seccion -> Response<ApiResponse<List<EstudianteListaDto>>>
+AdministracionApi.listarProfesores	GET	api/administracion/profesores/listar	 -> Response<ApiResponse<List<ProfesorListaDto>>>
+AdministracionApi.listarSedes	GET	api/sistema/sedes	 -> Response<ApiResponse<List<SedeSimpleDto>>>
+AdministracionApi.toggleEstado	PATCH	api/sistema/usuarios/{rol}/{id}/estado	 PATH:rol PATH:id BODY -> Response<ApiResponse<Unit>>
+AprobacionApi.aprobarEstudiante	POST	api/aprobacionestudiante	 BODY -> Response<ApiResponse<Unit>>
+AprobacionApi.aprobarMasivo	POST	api/aprobacionestudiante/masivo	 BODY -> Response<ApiResponse<BatchCommandResultDto>>
+AprobacionApi.getEstudiantesSalon	GET	api/aprobacionestudiante/salon/{salonId}/estudiantes	 PATH:salonId QUERY:periodoId -> Response<ApiResponse<List<AprobacionEstudianteListDto>>>
+AprobacionApi.getSalonesAdmin	GET	api/aprobacionestudiante/salones-admin	 QUERY:anio -> Response<ApiResponse<List<SalonAprobacionListDto>>>
+AprobacionApi.getSalonesProfesor	GET	api/aprobacionestudiante/salones-profesor	 QUERY:anio -> Response<ApiResponse<List<SalonAprobacionListDto>>>
+AsistenciaAdminApi.actualizarHoras	PUT	api/asistencia-admin/{id}/horas	 PATH:id BODY -> Response<ApiResponse<Any>>
+AsistenciaAdminApi.crearCompleta	POST	api/asistencia-admin/completa	 BODY -> Response<ApiResponse<Any>>
+AsistenciaAdminApi.crearEntrada	POST	api/asistencia-admin/entrada	 BODY -> Response<ApiResponse<Any>>
+AsistenciaAdminApi.crearSalida	POST	api/asistencia-admin/salida	 BODY -> Response<ApiResponse<Any>>
+AsistenciaAdminApi.eliminar	DELETE	api/asistencia-admin/{id}	 PATH:id -> Response<ApiResponse<Any>>
+AsistenciaAdminApi.enviarCorreos	POST	api/asistencia-admin/enviar-correos	 BODY -> Response<ApiResponse<EnviarCorreosResultadoDto>>
+AsistenciaAdminApi.getAsistenciaDia	GET	api/asistencia-admin/dia	 QUERY:fecha QUERY:sedeId QUERY:search QUERY:tipoPersona -> Response<ApiResponse<List<AsistenciaAdminListaDto>>>
+AsistenciaAdminApi.getEstadisticas	GET	api/asistencia-admin/estadisticas	 QUERY:fecha QUERY:sedeId QUERY:tipoPersona -> Response<ApiResponse<AsistenciaAdminEstadisticasDto>>
+AsistenciaAdminApi.getEstadosValidos	GET	api/consultaasistencia/estados-validos	 -> Response<ApiResponse<List<EstadoAsistenciaDto>>>
+AsistenciaAdminApi.getPersonas	GET	api/asistencia-admin/personas	 QUERY:sedeId QUERY:search QUERY:tipoPersona -> Response<ApiResponse<List<PersonaParaSeleccionDto>>>
+AsistenciaAdminApi.getSyncActivo	GET	api/asistencia-admin/sync/active	 -> Response<ApiResponse<CrossChexSyncStatusDto>>
+AsistenciaAdminApi.getSyncStatus	GET	api/asistencia-admin/sync/{jobId}/status	 PATH:jobId -> Response<ApiResponse<CrossChexSyncStatusDto>>
+AsistenciaAdminApi.getTendencia	GET	api/ReportesAsistencia/tendencia	 QUERY:rango QUERY:fecha QUERY:sedeId -> Response<ApiResponse<TendenciaAsistenciaDto>>
+AsistenciaAdminApi.sincronizarCrossChex	POST	api/asistencia-admin/sync	 QUERY:fecha -> Response<ApiResponse<Any>>
+AsistenciaApi.descargarReporteExcel	GET	api/ReportesAsistencia/excel	 QUERY:filtro QUERY:rango QUERY:fecha QUERY:salones QUERY:tipoPersona QUERY:bimestreId STREAMING -> Response<okhttp3.ResponseBody>
+AsistenciaApi.descargarReportePdf	GET	api/ReportesAsistencia/pdf	 QUERY:filtro QUERY:rango QUERY:fecha QUERY:salones QUERY:tipoPersona QUERY:bimestreId STREAMING -> Response<okhttp3.ResponseBody>
+AsistenciaApi.getAsistenciaDiaAsistentesAdmin	GET	api/consultaasistencia/director/asistentes-admin-asistencia-dia	 QUERY:fecha -> Response<ApiResponse<AsistenciaDiaAsistentesAdminDto>>
+AsistenciaApi.getAsistenciaDiaProfesor	GET	api/consultaasistencia/profesor/asistencia-dia	 QUERY:grado QUERY:seccion QUERY:fecha -> Response<ApiResponse<AsistenciaDiaDto>>
+AsistenciaApi.getAsistenciaDiaProfesores	GET	api/consultaasistencia/director/profesores-asistencia-dia	 QUERY:fecha -> Response<ApiResponse<AsistenciaDiaProfesoresDto>>
+AsistenciaApi.getAsistenciaDiaSalon	GET	api/consultaasistencia/director/asistencia-dia	 QUERY:grado QUERY:seccion QUERY:fecha -> Response<ApiResponse<AsistenciaDiaDto>>
+AsistenciaApi.getAsistenciaDiaStaff	GET	api/consultaasistencia/director/staff-asistencia-dia	 QUERY:tipoPersona QUERY:fecha -> Response<ApiResponse<AsistenciaDiaStaffDto>>
+AsistenciaApi.getAsistenciaGradoDirector	GET	api/consultaasistencia/director/grado	 QUERY:grado QUERY:seccion QUERY:mes QUERY:anio QUERY:page QUERY:pageSize -> Response<ApiResponse<List<EstudianteAsistenciaDto>>>
+AsistenciaApi.getAsistenciaGradoProfesor	GET	api/consultaasistencia/profesor/grado	 QUERY:grado QUERY:seccion QUERY:mes QUERY:anio -> Response<ApiResponse<List<EstudianteAsistenciaDto>>>
+AsistenciaApi.getAsistenciaHijo	GET	api/consultaasistencia/apoderado/hijo/{estudianteId}/asistencias	 PATH:estudianteId QUERY:mes QUERY:anio -> Response<ApiResponse<ResumenAsistenciaDto>>
+AsistenciaApi.getEstadisticasDia	GET	api/consultaasistencia/director/estadisticas	 QUERY:fecha -> Response<ApiResponse<EstadisticasDiaDto>>
+AsistenciaApi.getEstadisticasMultiRol	GET	api/consultaasistencia/director/estadisticas-multi-rol	 QUERY:fecha QUERY:incluirSalones -> Response<ApiResponse<com.aulanova.app.data.network.dto.asistencia.EstadisticasMultiRolDiaDto>>
+AsistenciaApi.getHijosApoderado	GET	api/consultaasistencia/apoderado/hijos	 -> Response<ApiResponse<List<HijoApoderadoDto>>>
+AsistenciaApi.getMiAsistenciaProfesorDia	GET	api/consultaasistencia/profesor/me/dia	 QUERY:fecha -> Response<ApiResponse<com.aulanova.app.data.network.dto.asistencia.AsistenciaProfesorDto>>
+AsistenciaApi.getMiAsistenciaProfesorMes	GET	api/consultaasistencia/profesor/me/mes	 QUERY:mes QUERY:anio -> Response<ApiResponse<com.aulanova.app.data.network.dto.asistencia.AsistenciaProfesorDto>>
+AsistenciaApi.getMisAsistenciasEstudiante	GET	api/consultaasistencia/estudiante/mis-asistencias	 QUERY:mes QUERY:anio -> Response<ApiResponse<ResumenAsistenciaDto>>
+AsistenciaApi.getProfesoresDirector	GET	api/consultaasistencia/director/profesores	 -> Response<ApiResponse<List<ProfesorSedeDto>>>
+AsistenciaApi.getReporteAsistencia	GET	api/ReportesAsistencia/datos	 QUERY:filtro QUERY:rango QUERY:fecha QUERY:salones QUERY:tipoPersona QUERY:bimestreId -> Response<ApiResponse<ReporteFiltradoAsistenciaDto>>
+AsistenciaApi.getSalonesDirector	GET	api/consultaasistencia/director/salones	 -> Response<ApiResponse<List<SalonDto>>>
+AsistenciaApi.getSalonesProfesor	GET	api/consultaasistencia/profesor/salones	 -> Response<ApiResponse<List<SalonDto>>>
+AsistenciaApi.justificarAsistencia	POST	api/consultaasistencia/justificar	 BODY -> Response<ApiResponse<String>>
+AsistenciaApi.getBimestres	GET	api/BimestresAsistencia	 QUERY:anio -> Response<ApiResponse<List<BimestreAsistenciaDto>>>
+AsistenciaApi.descargarReporteUsuarioPdf	GET	api/ReportesAsistencia/usuario/pdf	 QUERY:personaCodId QUERY:tipoPersona QUERY:nombreCompleto QUERY:fechaInicio QUERY:fechaFin STREAMING -> Response<okhttp3.ResponseBody>
+AsistenciaApi.descargarReporteUsuarioExcel	GET	api/ReportesAsistencia/usuario/excel	 QUERY:personaCodId QUERY:tipoPersona QUERY:nombreCompleto QUERY:fechaInicio QUERY:fechaFin STREAMING -> Response<okhttp3.ResponseBody>
+AsistenciaCursoApi.getAsistenciaPorFecha	GET	api/AsistenciaCurso/horario/{horarioId}/fecha	 PATH:horarioId QUERY:fecha -> Response<ApiResponse<AsistenciaCursoFechaDto>>
+AsistenciaCursoApi.getResumen	GET	api/AsistenciaCurso/horario/{horarioId}/resumen	 PATH:horarioId QUERY:fechaInicio QUERY:fechaFin -> Response<ApiResponse<AsistenciaCursoResumenDto>>
+AsistenciaCursoApi.registrarAsistencia	POST	api/AsistenciaCurso/horario/{horarioId}/registrar	 PATH:horarioId BODY -> Response<ApiResponse<Any>>
+AuthApi.cambiarContrasena	PUT	api/auth/perfil/contrasena	 BODY -> Response<ApiResponse<Any>>
+AuthApi.deleteSession	DELETE	api/auth/sessions/{sessionId}	 PATH:sessionId -> Response<ApiResponse<Any>>
+AuthApi.getCapabilities	GET	api/auth/capabilities	 -> Response<ApiResponse<List<CapabilityAuthDto>>>
+AuthApi.getPerfil	GET	api/auth/perfil	 -> Response<ApiResponse<Any>>
+AuthApi.getSessions	GET	api/auth/sessions	 -> Response<ApiResponse<List<StoredSessionDto>>>
+AuthApi.login	POST	api/auth/mobile/login	 BODY -> Response<ApiResponse<LoginResponseDto>>
+AuthApi.logout	POST	api/auth/logout	 -> Response<Unit>
+AuthApi.refresh	POST	api/auth/refresh	 BODY -> Response<RefreshResponseDto>
+AyudaAdminApi.actualizarEstadoTicket	PATCH	api/admin/tickets/{id}/estado	 PATH:id BODY -> Response<ApiResponse<TicketAdminDto>>
+AyudaAdminApi.actualizarFaq	PUT	api/admin/faq/{id}	 PATH:id BODY -> Response<ApiResponse<FaqAdminDto>>
+AyudaAdminApi.actualizarTicketTipo	PUT	api/admin/ticket-tipos/{id}	 PATH:id BODY -> Response<ApiResponse<TicketTipoAdminDto>>
+AyudaAdminApi.cambiarEstadoTicketTipo	PATCH	api/admin/ticket-tipos/{id}/estado	 PATH:id BODY -> Response<ApiResponse<TicketTipoAdminDto>>
+AyudaAdminApi.crearFaq	POST	api/admin/faq	 BODY -> Response<ApiResponse<FaqAdminDto>>
+AyudaAdminApi.crearTicketTipo	POST	api/admin/ticket-tipos	 BODY -> Response<ApiResponse<TicketTipoAdminDto>>
+AyudaAdminApi.eliminarFaq	DELETE	api/admin/faq/{id}	 PATH:id -> Response<ApiResponse<Unit>>
+AyudaAdminApi.getFaqAdmin	GET	api/admin/faq/{id}	 PATH:id -> Response<ApiResponse<FaqAdminDto>>
+AyudaAdminApi.getFaqsAdmin	GET	api/admin/faq	 -> Response<ApiResponse<List<FaqAdminDto>>>
+AyudaAdminApi.getTicketTiposAdmin	GET	api/admin/ticket-tipos	 -> Response<ApiResponse<List<TicketTipoAdminDto>>>
+AyudaAdminApi.getTicketsAdmin	GET	api/admin/tickets	 QUERY:estado -> Response<ApiResponse<List<TicketAdminDto>>>
+AyudaApi.crearReporteSalud	POST	api/salud-sede/reportes	 BODY -> Response<ApiResponse<Unit>>
+AyudaApi.crearTicket	POST	api/tickets	 BODY -> Response<ApiResponse<TicketDto>>
+AyudaApi.getEstadoSaludSede	GET	api/salud-sede/estado	 -> Response<ApiResponse<List<EstadoSaludSedeDto>>>
+AyudaApi.getFaqs	GET	api/faq	 QUERY:categoria QUERY:q -> Response<ApiResponse<List<FaqDto>>>
+AyudaApi.getMisTickets	GET	api/tickets/mios	 -> Response<ApiResponse<List<TicketDto>>>
+AyudaApi.getTicketTipos	GET	api/tickets/tipos	 -> Response<ApiResponse<List<TicketTipoDto>>>
+BlobStorageApi.uploadFile	POST	api/blobstorage/upload	 PART*:file PART:containerName PART:appendTimestamp MULTIPART -> Response<ApiResponse<UploadFileResponseDto>>
+CalificacionesApi.actualizarNota	PUT	api/Calificacion/nota/{notaId}	 PATH:notaId BODY -> Response<ApiResponse<Unit>>
+CalificacionesApi.calificarLote	POST	api/Calificacion/{id}/calificar	 PATH:id BODY -> Response<ApiResponse<Unit>>
+CalificacionesApi.cambiarTipo	PUT	api/Calificacion/{id}/tipo	 PATH:id BODY -> Response<ApiResponse<Unit>>
+CalificacionesApi.crearCalificacion	POST	api/Calificacion	 BODY -> Response<ApiResponse<CalificacionConNotasDto>>
+CalificacionesApi.crearPeriodo	POST	api/Calificacion/periodo	 BODY -> Response<ApiResponse<PeriodoCalificacionDto>>
+CalificacionesApi.descargarBoletin	GET	api/boletanotas/estudiante/{estudianteId}	 PATH:estudianteId QUERY:salonId STREAMING -> Response<ResponseBody>
+CalificacionesApi.descargarBoletinExcel	GET	api/boletanotas/estudiante/{estudianteId}/excel	 PATH:estudianteId QUERY:salonId STREAMING -> Response<ResponseBody>
+CalificacionesApi.descargarBoletinSalon	GET	api/boletanotas/salon/{salonId}	 PATH:salonId STREAMING -> Response<ResponseBody>
+CalificacionesApi.descargarBoletinSalonExcel	GET	api/boletanotas/salon/{salonId}/excel	 PATH:salonId STREAMING -> Response<ResponseBody>
+CalificacionesApi.eliminarCalificacion	DELETE	api/Calificacion/{id}	 PATH:id -> Response<ApiResponse<Unit>>
+CalificacionesApi.eliminarNotaEstudiante	DELETE	api/Calificacion/{id}/estudiante/{estudianteId}	 PATH:id PATH:estudianteId -> Response<ApiResponse<Unit>>
+CalificacionesApi.eliminarPeriodo	DELETE	api/Calificacion/periodo/{periodoId}	 PATH:periodoId -> Response<ApiResponse<Unit>>
+CalificacionesApi.getCalificacionesPorContenido	GET	api/Calificacion/contenido/{contenidoId}	 PATH:contenidoId -> Response<ApiResponse<List<CalificacionConNotasDto>>>
+CalificacionesApi.getMisNotas	GET	api/EstudianteCurso/mis-notas	 -> Response<ApiResponse<List<EstudianteMisNotasDto>>>
+CalificacionesApi.getNotasSalon	GET	api/Calificacion/salon/{salonId}/curso/{cursoId}	 PATH:salonId PATH:cursoId -> Response<ApiResponse<SalonNotasResumenDto>>
+CalificacionesApi.getPeriodos	GET	api/Calificacion/periodos/{contenidoId}	 PATH:contenidoId -> Response<ApiResponse<List<PeriodoCalificacionDto>>>
+CalificacionesApi.getPendientes	GET	api/Calificacion/pendientes	 -> Response<ApiResponse<List<CalificacionPendienteProfesorDto>>>
+CalificacionesApi.getPorCongelarse	GET	api/Calificacion/por-congelarse	 -> Response<ApiResponse<List<PlazoCalificacionProfesorDto>>>
+CalificacionesApi.getCupoPeso	GET	api/Calificacion/contenido/{contenidoId}/cupo-peso	 PATH:contenidoId -> Response<ApiResponse<CupoPesoDto>>
+CalificacionesApi.getImpactoCambioTipo	GET	api/Calificacion/{id}/tipo/impacto	 PATH:id QUERY:esGrupal -> Response<ApiResponse<ImpactoCambioTipoDto>>
+CapabilitiesCatalogApi.actualizar	PATCH	api/admin/capabilities/catalog/{id}	 PATH:id BODY -> Response<ApiResponse<CapabilityCatalogDto>>
+CapabilitiesCatalogApi.crear	POST	api/admin/capabilities/catalog	 BODY -> Response<ApiResponse<CapabilityCatalogDto>>
+CapabilitiesCatalogApi.eliminar	DELETE	api/admin/capabilities/catalog/{id}	 PATH:id -> Response<ApiResponse<Any>>
+CapabilitiesCatalogApi.listar	GET	api/admin/capabilities/roles/catalog	 -> Response<ApiResponse<List<CapabilityCatalogDto>>>
+CierreAsistenciaApi.crearCierre	POST	api/cierre-asistencia	 BODY -> Response<ApiResponse<CierreMensualListaDto>>
+CierreAsistenciaApi.listarCierres	GET	api/cierre-asistencia	 QUERY:sedeId QUERY:anio -> Response<ApiResponse<List<CierreMensualListaDto>>>
+CierreAsistenciaApi.registrarManual	POST	api/asistencia/registrar	 BODY -> Response<ApiResponse<Any>>
+CierreAsistenciaApi.revertirCierre	POST	api/cierre-asistencia/{id}/revertir	 PATH:id BODY -> Response<ApiResponse<CierreMensualListaDto>>
+ConfiguracionApi.getVersionMovil	GET	api/configuracion/version-movil	 QUERY:plataforma -> Response<ApiResponse<VersionMovilDto>>
+ConfiguracionCalificacionApi.actualizar	PUT	api/ConfiguracionCalificacion/{id}	 PATH:id BODY -> Response<ApiResponse<Any>>
+ConfiguracionCalificacionApi.crear	POST	api/ConfiguracionCalificacion	 BODY -> Response<ApiResponse<Any>>
+ConfiguracionCalificacionApi.getPorNivel	GET	api/ConfiguracionCalificacion/nivel/{nivel}	 PATH:nivel QUERY:anio -> Response<ApiResponse<ConfiguracionCalificacionListDto>>
+ConfiguracionCalificacionApi.listarPorAnio	GET	api/ConfiguracionCalificacion/anio/{anio}	 PATH:anio -> Response<ApiResponse<List<ConfiguracionCalificacionListDto>>>
+ContenidoCursoApi.actualizarSemana	PUT	api/CursoContenido/semana/{semanaId}	 PATH:semanaId BODY -> Response<ApiResponse<CursoContenidoSemanaDto>>
+ContenidoCursoApi.actualizarTarea	PUT	api/CursoContenido/tarea/{tareaId}	 PATH:tareaId BODY -> Response<ApiResponse<CursoContenidoTareaDto>>
+ContenidoCursoApi.crearContenido	POST	api/CursoContenido	 BODY -> Response<ApiResponse<CursoContenidoDetalleDto>>
+ContenidoCursoApi.crearTarea	POST	api/CursoContenido/semana/{semanaId}/tarea	 PATH:semanaId BODY -> Response<ApiResponse<CursoContenidoTareaDto>>
+ContenidoCursoApi.eliminarArchivoSemana	DELETE	api/CursoContenido/archivo/{archivoId}	 PATH:archivoId -> Response<ApiResponse<Unit>>
+ContenidoCursoApi.eliminarArchivoTarea	DELETE	api/CursoContenido/tarea-archivo/{archivoId}	 PATH:archivoId -> Response<ApiResponse<Unit>>
+ContenidoCursoApi.eliminarTarea	DELETE	api/CursoContenido/tarea/{tareaId}	 PATH:tareaId -> Response<ApiResponse<Unit>>
+ContenidoCursoApi.getArchivosEstudiantes	GET	api/CursoContenido/{contenidoId}/archivos-estudiantes	 PATH:contenidoId -> Response<ApiResponse<List<SemanaEstudianteArchivosDto>>>
+ContenidoCursoApi.getArchivosTareaEstudiantes	GET	api/CursoContenido/tarea/{tareaId}/archivos-estudiantes	 PATH:tareaId -> Response<ApiResponse<List<EstudianteTareaArchivosGroupDto>>>
+ContenidoCursoApi.getContenidoProfesor	GET	api/CursoContenido/horario/{horarioId}	 PATH:horarioId -> Response<ApiResponse<CursoContenidoDetalleDto?>>
+ContenidoCursoApi.registrarArchivoSemana	POST	api/CursoContenido/semana/{semanaId}/archivo	 PATH:semanaId BODY -> Response<ApiResponse<CursoContenidoArchivoDto>>
+ContenidoCursoApi.registrarArchivoTarea	POST	api/CursoContenido/tarea/{tareaId}/archivo	 PATH:tareaId BODY -> Response<ApiResponse<TareaArchivoDto>>
+ContenidoCursoApi.cambiarPublicacion	PATCH	api/CursoContenido/{tipo}/{id}/publicacion	 PATH:tipo PATH:id BODY -> Response<ApiResponse<JsonElement>>
+CursosApi.actualizar	PUT	api/sistema/cursos/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Any>>
+CursosApi.crear	POST	api/sistema/cursos/crear	 BODY -> Response<ApiResponse<Any>>
+CursosApi.eliminar	DELETE	api/sistema/cursos/{id}/eliminar	 PATH:id -> Response<ApiResponse<Unit>>
+CursosApi.getCompletitud	GET	api/sistema/cursos/completitud	 -> Response<ApiResponse<List<CursoCompletitudDto>>>
+CursosApi.getDetalle	GET	api/sistema/cursos/{id}	 PATH:id -> Response<ApiResponse<CursoListaDto>>
+CursosApi.getEstadisticas	GET	api/sistema/cursos/estadisticas	 -> Response<ApiResponse<CursosEstadisticasDto>>
+CursosApi.listar	GET	api/sistema/cursos/listar	 QUERY:search QUERY:estado QUERY:nivel QUERY:page QUERY:pageSize -> Response<ApiResponse<List<CursoListaDto>>>
+CursosApi.toggleEstado	PATCH	api/sistema/cursos/{id}/toggle-estado	 PATH:id -> Response<ApiResponse<CursoToggleResultDto>>
+EmailOutboxApi.getAsistenciasSinCorreo	GET	api/sistema/email-outbox/asistencias-sin-correo	 QUERY:fecha QUERY:estudianteId -> Response<ApiResponse<List<AsistenciaSinCorreoDto>>>
+EmailOutboxApi.getEmailOutboxLista	GET	api/sistema/email-outbox/listar	 QUERY:estudianteId QUERY:page QUERY:pageSize QUERY:tipo QUERY:estado QUERY:desde QUERY:hasta QUERY:search -> Response<ApiResponse<List<EmailOutboxListaDto>>>
+EstudianteContenidoApi.eliminarArchivoSemana	DELETE	api/EstudianteCurso/archivo/{archivoId}	 PATH:archivoId -> Response<ApiResponse<Unit>>
+EstudianteContenidoApi.eliminarArchivoTarea	DELETE	api/EstudianteCurso/tarea-archivo/{archivoId}	 PATH:archivoId -> Response<ApiResponse<Unit>>
+EstudianteContenidoApi.getContenidoEstudiante	GET	api/EstudianteCurso/horario/{horarioId}/contenido	 PATH:horarioId -> Response<ApiResponse<CursoContenidoDetalleDto?>>
+EstudianteContenidoApi.getMisArchivosSemana	GET	api/EstudianteCurso/semana/{semanaId}/mis-archivos	 PATH:semanaId -> Response<ApiResponse<List<EstudianteArchivoDto>>>
+EstudianteContenidoApi.getMisArchivosTarea	GET	api/EstudianteCurso/tarea/{tareaId}/mis-archivos	 PATH:tareaId -> Response<ApiResponse<List<EstudianteTareaArchivoDto>>>
+EstudianteContenidoApi.registrarArchivoSemana	POST	api/EstudianteCurso/semana/{semanaId}/archivo	 PATH:semanaId BODY -> Response<ApiResponse<EstudianteArchivoDto>>
+EstudianteContenidoApi.registrarArchivoTarea	POST	api/EstudianteCurso/tarea/{tareaId}/archivo	 PATH:tareaId BODY -> Response<ApiResponse<EstudianteTareaArchivoDto>>
+EstudianteContenidoApi.cambiarPublicacionArchivoTarea	PATCH	api/EstudianteCurso/tarea-archivo/{archivoId}/publicacion	 PATH:archivoId BODY -> Response<ApiResponse<EstudianteTareaArchivoDto>>
+EstudianteCursoApi.getGrupos	GET	api/estudiantecurso/horario/{horarioId}/grupos	 PATH:horarioId -> Response<ApiResponse<GruposResumenDto>>
+EstudianteCursoApi.getMisNotas	GET	api/estudiantecurso/mis-notas/{contenidoId}	 PATH:contenidoId -> Response<ApiResponse<EstudianteMisNotasDto>>
+EstudianteCursoApi.getMisTareasPendientes	GET	api/estudiantecurso/mis-tareas-pendientes	 -> Response<ApiResponse<List<TareaPendienteEstudianteDto>>>
+EstudianteCursoApi.getMisTareasPorVencer	GET	api/estudiantecurso/mis-tareas-por-vencer	 -> Response<ApiResponse<List<PlazoTareaEstudianteDto>>>
+EstudianteCursoApi.marcarTareaVista	POST	api/estudiantecurso/tarea/{tareaId}/vista	 PATH:tareaId -> Response<ApiResponse<Boolean>>
+EventosCalendarioApi.actualizar	PUT	api/sistema/eventoscalendario/admin/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Any>>
+EventosCalendarioApi.crear	POST	api/sistema/eventoscalendario/admin/crear	 BODY -> Response<ApiResponse<Any>>
+EventosCalendarioApi.eliminar	DELETE	api/sistema/eventoscalendario/admin/{id}/eliminar	 PATH:id -> Response<ApiResponse<Unit>>
+EventosCalendarioApi.getDetalle	GET	api/sistema/eventoscalendario/admin/{id}	 PATH:id -> Response<ApiResponse<EventoCalendarioListaDto>>
+EventosCalendarioApi.getEstadisticas	GET	api/sistema/eventoscalendario/admin/estadisticas	 QUERY:anio -> Response<ApiResponse<EventosEstadisticasDto>>
+EventosCalendarioApi.getEventosActivos	GET	api/sistema/eventoscalendario/activos	 QUERY:anio -> Response<ApiResponse<List<EventoCalendarioDto>>>
+EventosCalendarioApi.listar	GET	api/sistema/eventoscalendario/admin/listar	 QUERY:anio QUERY:search QUERY:tipo QUERY:estado -> Response<ApiResponse<List<EventoCalendarioListaDto>>>
+EventosCalendarioApi.toggleEstado	PATCH	api/sistema/eventoscalendario/admin/{id}/toggle	 PATH:id -> Response<ApiResponse<Unit>>
+GrupoContenidoApi.actualizarGrupo	PUT	api/grupocontenido/{grupoId}	 PATH:grupoId BODY -> Response<ApiResponse<Any>>
+GrupoContenidoApi.asignarEstudiantes	POST	api/grupocontenido/{grupoId}/estudiantes	 PATH:grupoId BODY -> Response<ApiResponse<Unit>>
+GrupoContenidoApi.calificarGruposLote	POST	api/grupocontenido/{calificacionId}/calificar-grupos	 PATH:calificacionId BODY -> Response<ApiResponse<Unit>>
+ExplicacionAdminApi.actualizar	PUT	api/admin/explicaciones/{id}	 PATH:id BODY -> Response<ApiResponse<ExplicacionAdminDto>>
+ExplicacionAdminApi.crear	POST	api/admin/explicaciones	 BODY -> Response<ApiResponse<ExplicacionAdminDto>>
+ExplicacionAdminApi.eliminar	DELETE	api/admin/explicaciones/{id}	 PATH:id -> Response<ApiResponse<Unit>>
+ExplicacionAdminApi.getPorId	GET	api/admin/explicaciones/{id}	 PATH:id -> Response<ApiResponse<ExplicacionAdminDto>>
+ExplicacionAdminApi.listar	GET	api/admin/explicaciones	 -> Response<ApiResponse<List<ExplicacionAdminDto>>>
+ExplicacionesApi.resolver	POST	api/explicaciones/resolver	 BODY -> Response<ApiResponse<Map<String, String>>>
+GrupoContenidoApi.configurarMax	PUT	api/grupocontenido/contenido/{contenidoId}/config	 PATH:contenidoId BODY -> Response<ApiResponse<Unit>>
+GrupoContenidoApi.crearGrupo	POST	api/grupocontenido	 BODY -> Response<ApiResponse<GrupoContenidoDto>>
+GrupoContenidoApi.eliminarGrupo	DELETE	api/grupocontenido/{grupoId}	 PATH:grupoId -> Response<ApiResponse<Unit>>
+GrupoContenidoApi.getGrupos	GET	api/grupocontenido/contenido/{contenidoId}	 PATH:contenidoId -> Response<ApiResponse<GruposResumenDto>>
+GrupoContenidoApi.removerEstudiante	DELETE	api/grupocontenido/{grupoId}/estudiante/{estudianteId}	 PATH:grupoId PATH:estudianteId -> Response<ApiResponse<Unit>>
+HorarioApi.actualizar	PUT	api/horario/{id}	 PATH:id BODY -> Response<ApiResponse<Any>>
+HorarioApi.asignarEstudiantes	POST	api/horario/asignar-estudiantes	 BODY -> Response<ApiResponse<Any>>
+HorarioApi.asignarProfesor	POST	api/horario/asignar-profesor	 BODY -> Response<ApiResponse<Any>>
+HorarioApi.asignarTodosEstudiantes	POST	api/horario/{id}/asignar-todos-estudiantes	 PATH:id QUERY:usuarioReg -> Response<ApiResponse<Any>>
+HorarioApi.crear	POST	api/horario	 BODY -> Response<ApiResponse<Any>>
+HorarioApi.desasignarEstudiante	DELETE	api/horario/{id}/estudiante/{estudianteId}	 PATH:id PATH:estudianteId -> Response<ApiResponse<Any>>
+HorarioApi.desasignarProfesor	PUT	api/horario/{id}/desasignar-profesor	 PATH:id QUERY:usuarioMod -> Response<ApiResponse<Any>>
+HorarioApi.eliminar	DELETE	api/horario/{id}	 PATH:id -> Response<ApiResponse<Any>>
+HorarioApi.getEstudiantesDisponibles	GET	api/horario/{id}/estudiantes-disponibles	 PATH:id -> Response<ApiResponse<List<EstudianteDisponibleDto>>>
+HorarioApi.getHorario	GET	api/horario/{id}	 PATH:id -> Response<ApiResponse<HorarioItemDto>>
+HorarioApi.getHorarios	GET	api/horario	 QUERY:profesorId QUERY:grado QUERY:seccion QUERY:anio -> Response<ApiResponse<List<HorarioItemDto>>>
+HorarioApi.getMiAsistenciaActiva	GET	api/EstudianteCurso/mi-asistencia	 -> Response<ApiResponse<MiAsistenciaResolucionDto>>
+HorarioApi.getMiAsistenciaCurso	GET	api/EstudianteCurso/horario/{horarioId}/mi-asistencia	 PATH:horarioId -> Response<ApiResponse<MiAsistenciaCursoResumenDto>>
+HorarioApi.getMiHorarioHoy	GET	api/horario/mi-horario-hoy	 -> Response<ApiResponse<List<HorarioHoyItemDto>>>
+HorarioApi.getMisHorarios	GET	api/estudiantecurso/mis-horarios	 -> Response<ApiResponse<List<EstudianteHorarioItemDto>>>
+HorarioApi.getProfesoresCandidatos	GET	api/horario/{id}/profesores-candidatos	 PATH:id -> Response<ApiResponse<List<ProfesorCandidatoDto>>>
+HorarioApi.toggleEstado	PUT	api/horario/{id}/toggle-estado	 PATH:id -> Response<ApiResponse<Any>>
+JustificacionAsistenciaApi.aprobar	POST	api/justificacion-asistencia/{id}/aprobar	 PATH:id -> Response<ApiResponse<SolicitudJustificacionAsistenciaDto>>
+JustificacionAsistenciaApi.bandeja	GET	api/justificacion-asistencia/bandeja	 -> Response<ApiResponse<List<SolicitudJustificacionAsistenciaDto>>>
+JustificacionAsistenciaApi.crearSolicitud	POST	api/justificacion-asistencia	 PART:asistenciaCursoId PART:comentario PART*:documento MULTIPART -> Response<ApiResponse<SolicitudJustificacionAsistenciaDto>>
+JustificacionAsistenciaApi.misSolicitudes	GET	api/justificacion-asistencia/mis-solicitudes	 -> Response<ApiResponse<List<SolicitudJustificacionAsistenciaDto>>>
+JustificacionAsistenciaApi.rechazar	POST	api/justificacion-asistencia/{id}/rechazar	 PATH:id BODY -> Response<ApiResponse<SolicitudJustificacionAsistenciaDto>>
+MensajeriaApi.crearConversacion	POST	api/conversaciones/crear	 BODY -> Response<ApiResponse<Any>>
+MensajeriaApi.enviarMensaje	POST	api/conversaciones/mensaje	 BODY -> Response<ApiResponse<Any>>
+MensajeriaApi.getConversacion	GET	api/conversaciones/{id}	 PATH:id -> Response<ApiResponse<ConversacionDetalleDto>>
+MensajeriaApi.getDestinatarios	GET	api/conversaciones/destinatarios	 -> Response<ApiResponse<DestinatariosDisponiblesDto>>
+MensajeriaApi.listarConversaciones	GET	api/conversaciones/listar	 QUERY:horarioId -> Response<ApiResponse<List<ConversacionListDto>>>
+MensajeriaApi.marcarLeido	PUT	api/conversaciones/{id}/leido	 PATH:id -> Response<ApiResponse<Unit>>
+NotificacionesAdminApi.actualizar	PUT	api/sistema/notificaciones/admin/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Any>>
+NotificacionesAdminApi.crear	POST	api/sistema/notificaciones/admin/crear	 BODY -> Response<ApiResponse<Any>>
+NotificacionesAdminApi.eliminar	DELETE	api/sistema/notificaciones/admin/{id}/eliminar	 PATH:id -> Response<ApiResponse<Unit>>
+NotificacionesAdminApi.getDetalle	GET	api/sistema/notificaciones/admin/{id}	 PATH:id -> Response<ApiResponse<NotificacionListaDto>>
+NotificacionesAdminApi.getEstadisticas	GET	api/sistema/notificaciones/admin/estadisticas	 QUERY:anio -> Response<ApiResponse<NotificacionesEstadisticasDto>>
+NotificacionesAdminApi.listar	GET	api/sistema/notificaciones/admin/listar	 QUERY:anio QUERY:search QUERY:tipo QUERY:prioridad QUERY:estado -> Response<ApiResponse<List<NotificacionListaDto>>>
+NotificacionesAdminApi.toggleEstado	PATCH	api/sistema/notificaciones/admin/{id}/toggle	 PATH:id -> Response<ApiResponse<Unit>>
+NotificacionesApi.getNotificacionesActivas	GET	api/sistema/notificaciones/activas	 -> Response<ApiResponse<List<NotificacionActivaDto>>>
+PasswordRecoveryApi.generarBackupCodes	POST	api/auth/recuperar/generar-backup	 -> Response<ApiResponse<BackupCodesResponseDto>>
+PasswordRecoveryApi.resetearContrasena	POST	api/auth/recuperar/resetear	 BODY -> Response<ApiResponse<ResetearContrasenaResponse>>
+PasswordRecoveryApi.solicitarOtp	POST	api/auth/recuperar/solicitar-otp	 BODY -> Response<ApiResponse<SolicitarOtpResponse>>
+PasswordRecoveryApi.tieneBackupCodes	GET	api/auth/recuperar/tiene-backup	 -> Response<ApiResponse<Boolean>>
+PasswordRecoveryApi.usarBackupCode	POST	api/auth/recuperar/backup-code	 BODY -> Response<ApiResponse<VerificarOtpResponse>>
+PasswordRecoveryApi.verificarOtp	POST	api/auth/recuperar/verificar-otp	 BODY -> Response<ApiResponse<VerificarOtpResponse>>
+PeriodoAcademicoApi.cerrar	PUT	api/periodoacademico/{id}/cerrar	 PATH:id -> Response<ApiResponse<CerrarPeriodoResultDto>>
+PeriodoAcademicoApi.crear	POST	api/periodoacademico	 BODY -> Response<ApiResponse<Any>>
+PeriodoAcademicoApi.listarPorAnio	GET	api/periodoacademico/anio/{anio}	 PATH:anio -> Response<ApiResponse<List<PeriodoAcademicoDto>>>
+PermisosGestionApi.buscarUsuarios	GET	api/admin/capabilities/users/search	 QUERY:termino QUERY:rol -> Response<UsuarioBusquedaResultadoDto>
+PermisosGestionApi.getCatalog	GET	api/admin/capabilities/roles/catalog	 -> Response<ApiResponse<List<CapabilityCatalogDto>>>
+PermisosGestionApi.getRolMatrix	GET	api/admin/capabilities/roles/matrix	 -> Response<ApiResponse<List<RolCapabilityMatrixRowDto>>>
+PermisosGestionApi.getUsuarioEffective	GET	api/admin/capabilities/users/{entityId}/rol/{rolId}/effective	 PATH:entityId PATH:rolId -> Response<ApiResponse<List<String>>>
+PermisosGestionApi.getUsuarioOverview	GET	api/admin/capabilities/users/{entityId}/rol/{rolId}	 PATH:entityId PATH:rolId -> Response<ApiResponse<UsuarioCapabilityOverviewDto>>
+PermisosGestionApi.setRolCapabilities	PUT	api/admin/capabilities/roles/{rolId}/capabilities	 PATH:rolId BODY -> Response<ApiResponse<Any>>
+PermisosGestionApi.setUsuarioOverrides	PUT	api/admin/capabilities/users/{entityId}/rol/{rolId}	 PATH:entityId PATH:rolId BODY -> Response<ApiResponse<Any>>
+PermisosSaludApi.crearJustificacion	POST	api/permisos-salud/justificacion	 PART:estudianteId PART:salonId PART:observacion PART*:fechas PART*:documento MULTIPART -> Response<ApiResponse<JustificacionSaludListaDto>>
+PermisosSaludApi.crearSalida	POST	api/permisos-salud/salida	 BODY -> Response<ApiResponse<PermisoSaludSalidaListaDto>>
+PermisosSaludApi.eliminarJustificacion	DELETE	api/permisos-salud/justificacion/{id}	 PATH:id -> Response<ApiResponse<Any>>
+PermisosSaludApi.eliminarSalida	DELETE	api/permisos-salud/salida/{id}	 PATH:id -> Response<ApiResponse<Any>>
+PermisosSaludApi.getEstudiantes	GET	api/permisos-salud/estudiantes	 QUERY:salonId -> Response<ApiResponse<List<StudentForHealthDto>>>
+PermisosSaludApi.getResumen	GET	api/permisos-salud/resumen	 QUERY:salonId -> Response<ApiResponse<HealthPermissionSummaryDto>>
+PermisosSaludApi.getSalones	GET	api/permisos-salud/salones	 -> Response<ApiResponse<List<SalonParaSaludDto>>>
+PermisosSaludApi.getSintomas	GET	api/permisos-salud/sintomas	 -> Response<ApiResponse<List<SymptomDto>>>
+PermisosSaludApi.validarFechas	POST	api/permisos-salud/validar-fechas	 BODY -> Response<ApiResponse<ValidarFechasResultadoDto>>
+ProfesorApi.getEstadisticas	GET	api/profesor/estadisticas	 -> Response<ApiResponse<ProfesorEstadisticasDto>>
+ProfesorApi.getEstudiante	GET	api/profesor/estudiante/{id}	 PATH:id -> Response<ApiResponse<ProfesorEstudianteDetalleDto>>
+ProfesorApi.getEstudiantesSalon	GET	api/profesor/estudiantes-salon/{salonId}	 PATH:salonId -> Response<ApiResponse<ProfesorSalonConEstudiantesDto>>
+ProfesorApi.getMisEstudiantes	GET	api/profesor/mis-estudiantes	 -> Response<ApiResponse<ProfesorMisSalonesConEstudiantesDto>>
+ProfesorCursoApi.asignarBatch	POST	api/profesorcurso/asignar	 BODY -> Response<ApiResponse<List<ProfesorCursoListaDto>>>
+ProfesorCursoApi.desasignar	DELETE	api/profesorcurso/{id}	 PATH:id -> Response<ApiResponse<Unit>>
+ProfesorCursoApi.getCursosPorProfesor	GET	api/profesorcurso/profesor/{profesorId}	 PATH:profesorId QUERY:anio -> Response<ApiResponse<List<ProfesorCursoListaDto>>>
+ProfesorCursoApi.getProfesoresPorCurso	GET	api/profesorcurso/curso/{cursoId}	 PATH:cursoId QUERY:anio -> Response<ApiResponse<List<ProfesorCursoListaDto>>>
+ProfesorSalonApi.actualizar	PUT	api/ProfesorSalon/profesor/{profesorId}	 PATH:profesorId BODY -> Response<ApiResponse<Any>>
+ProfesorSalonApi.asignar	POST	api/ProfesorSalon	 BODY -> Response<ApiResponse<Any>>
+ProfesorSalonApi.eliminar	DELETE	api/ProfesorSalon/profesor/{profesorId}	 PATH:profesorId -> Response<ApiResponse<Unit>>
+ProfesorSalonApi.getAsignaciones	GET	api/ProfesorSalon/profesor/{profesorId}	 PATH:profesorId -> Response<ApiResponse<List<ProfesorSalonDetalleDto>>>
+ReportesRendimientoApi.getInstitucional	GET	api/reportesrendimiento/institucional	 QUERY:sedeId QUERY:nivel QUERY:periodoOrden -> Response<ApiResponse<List<ReporteRendimientoDto>>>
+ReportesRendimientoApi.getMiRendimiento	GET	api/reportesrendimiento/mi-rendimiento	 -> Response<ApiResponse<ReporteRendimientoPropioDto>>
+ReportesRendimientoApi.getPorCurso	GET	api/reportesrendimiento/curso/{cursoContenidoId}	 PATH:cursoContenidoId -> Response<ApiResponse<ReporteRendimientoDto>>
+ReportesRendimientoApi.getPorCursoEstudiantes	GET	api/reportesrendimiento/curso/{cursoContenidoId}/estudiantes	 PATH:cursoContenidoId -> Response<ApiResponse<ReporteRendimientoEstudiantesDto>>
+ReportesUsuarioApi.crearReporte	POST	api/sistema/reportes-usuario	 BODY -> Response<ApiResponse<ReporteUsuarioResponseDto>>
+RolesApi.getRoles	GET	api/roles	 -> Response<ApiResponse<List<RolDto>>>
+SalonesApi.actualizar	PUT	api/sistema/salones/{id}/actualizar	 PATH:id BODY -> Response<ApiResponse<Any>>
+SalonesApi.agregarEstudiante	POST	api/sistema/salones/{salonId}/estudiantes/{estudianteId}	 PATH:salonId PATH:estudianteId -> Response<ApiResponse<Any>>
+SalonesApi.buscarEstudiantesSinSalon	GET	api/sistema/salones/estudiantes/sin-salon	 QUERY:query -> Response<ApiResponse<List<EstudianteDisponibleDto>>>
+SalonesApi.crear	POST	api/sistema/salones/crear	 BODY -> Response<ApiResponse<Any>>
+SalonesApi.eliminar	DELETE	api/sistema/salones/{id}/eliminar	 PATH:id -> Response<ApiResponse<Any>>
+SalonesApi.getDetalle	GET	api/sistema/salones/{id}	 PATH:id -> Response<ApiResponse<SalonListDto>>
+SalonesApi.getGrados	GET	api/sistema/grados	 -> Response<ApiResponse<List<GradoConSeccionesDto>>>
+SalonesApi.listar	GET	api/sistema/salones/listar	 -> Response<ApiResponse<List<SalonListDto>>>
+SalonesApi.listarEstudiantes	GET	api/sistema/salones/{salonId}/estudiantes	 PATH:salonId -> Response<ApiResponse<List<SalonEstudianteListDto>>>
+SalonesApi.retirarEstudiante	POST	api/sistema/salones/{salonId}/estudiantes/{estudianteId}/retirar	 PATH:salonId PATH:estudianteId BODY -> Response<ApiResponse<AccionEstudianteSalonResponse>>
+SalonesApi.transferirEstudiante	POST	api/sistema/salones/{salonId}/estudiantes/{estudianteId}/transferir	 PATH:salonId PATH:estudianteId BODY -> Response<ApiResponse<AccionEstudianteSalonResponse>>
+UsuariosApi.actualizar	PUT	api/sistema/usuarios/{rol}/{id}	 PATH:rol PATH:id BODY -> Response<ApiResponse<Unit>>
+UsuariosApi.crear	POST	api/sistema/usuarios/crear	 BODY -> Response<ApiResponse<Unit>>
+UsuariosApi.eliminar	DELETE	api/sistema/usuarios/{rol}/{id}	 PATH:rol PATH:id -> Response<ApiResponse<Unit>>
+UsuariosApi.exportarCredenciales	GET	api/sistema/usuarios/exportar-credenciales/{rol}	 PATH:rol QUERY:anio QUERY:esVerano -> Response<ApiResponse<List<CredencialExportDto>>>
+UsuariosApi.getCorreosRepetidos	GET	api/administracion/estudiantes/correos-repetidos	 -> Response<ApiResponse<List<CorreoApoderadoRepetidoDto>>>
+UsuariosApi.getDetalle	GET	api/sistema/usuarios/{rol}/{id}	 PATH:rol PATH:id -> Response<ApiResponse<UsuarioDetalleDto>>
+UsuariosApi.getEstadisticas	GET	api/sistema/usuarios/estadisticas	 -> Response<ApiResponse<UsuariosStatsDto>>
+UsuariosApi.getSedes	GET	api/sistema/sedes	 -> Response<ApiResponse<List<SedeSimpleDto>>>
+UsuariosApi.importarEstudiantes	POST	api/sistema/usuarios/importar	 BODY -> Response<ApiResponse<ImportarEstudiantesResponseDto>>
+UsuariosApi.listar	GET	api/sistema/usuarios/listar	 QUERY:search QUERY:rol QUERY:estado QUERY:salonId QUERY:cursoId QUERY:page QUERY:pageSize QUERY:sortField QUERY:sortOrder -> Response<ApiResponse<List<UsuarioListItemDto>>>
+UsuariosApi.toggleEstado	PATCH	api/sistema/usuarios/{rol}/{id}/estado	 PATH:rol PATH:id BODY -> Response<ApiResponse<Unit>>
+UsuariosApi.verificarDni	GET	api/sistema/usuarios/verificar-dni/{rol}/{dni}	 PATH:rol PATH:dni QUERY:exceptoId -> Response<ApiResponse<Boolean>>
+UsuariosApi.buscarSujetosViewAs	GET	api/view-as/sujetos	 QUERY:rol QUERY:termino -> Response<ApiResponse<ViewAsSujetosResultDto>>
+UsuariosApi.getCapabilitiesViewAs	GET	api/view-as/sujetos/{rol}/{entityId}/capabilities	 PATH:rol PATH:entityId -> Response<ApiResponse<List<CapabilityAuthDto>>>
+VideoconferenciaApi.getToken	GET	api/videoconferencia/token	 QUERY:roomName -> Response<VideoTokenDto>
+VideoconferenciaApi.getTokenConExcepcion	POST	api/videoconferencia/token/excepcion	 BODY -> Response<VideoTokenDto>
+VideoconferenciaApi.setHabilitacion	PUT	api/videoconferencia/{horarioId}/habilitacion	 PATH:horarioId BODY -> Response<ApiResponse<Boolean>>
+VideoconferenciaApi.registrarPresencia	POST	api/videoconferencia/{horarioId}/presencia	 PATH:horarioId -> Response<ApiResponse<Boolean>>

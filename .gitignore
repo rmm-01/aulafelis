@@ -1,0 +1,42 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/.idea/artifacts
+/.kotlin
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Keystores
+*.keystore
+*.jks
+!debug.keystore
+
+# Las contraseñas de firma. El keystore está versionado (de antes de la regla de arriba),
+# pero la clave que lo abre no puede estarlo. Plantilla en `keystore.properties.ejemplo`.
+keystore.properties
+
+# Herramientas locales, no del proyecto
+.serena/
+.claude/.headroom_wrap_marker.json
+
+# Archivos de firma y servicios locales
+app/google-services.json
+google-services.json
+app/release/
+*.aab
+*.apk
+mapping.txt
+native-debug-symbols.zip
+keystore.properties
+*.keystore
+*.jks
