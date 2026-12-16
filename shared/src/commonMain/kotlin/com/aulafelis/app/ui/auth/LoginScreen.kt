@@ -88,9 +88,7 @@ fun LoginScreen(
                 Image(
                     painter = painterResource(Res.drawable.logo_aulafelis),
                     contentDescription = "AulaFelis",
-                    modifier = Modifier
-                        .width(200.dp)
-                        .height(80.dp)
+                    modifier = Modifier.size(112.dp)
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(

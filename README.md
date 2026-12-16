@@ -4,6 +4,12 @@ App **Android** de **gestión académica** para instituciones educativas, escrit
 
 Proyecto de portafolio con marca genérica, arquitectura propia y sin datos ni servicios de una institución real.
 
+## Probar ahora
+
+- **APK demo (Android 8+)**: [descargar la última release](https://github.com/rmm-01/aulafelis/releases/latest). Corre 100 % local con datos ficticios, sin backend ni API keys.
+- **Credenciales demo**: elige cualquier rol y escribe un DNI y una contraseña no vacíos. Ejemplos: `70000001 / demo1234` (Estudiante), `70000002 / demo1234` (Profesor), `70000003 / demo1234` (Director).
+- **Desde código**: `./gradlew assembleDebug -PAULAFELIS_DEMO=true` (requisitos y detalles más abajo).
+
 ## Vista rápida
 
 ![Navegación de AulaFelis](docs/demo.gif)

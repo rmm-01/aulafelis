@@ -2,6 +2,7 @@ package com.aulafelis.app.ui.onboarding
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -19,6 +20,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.aulafelis.app.recursos.Res
+import com.aulafelis.app.recursos.logo_aulafelis
 import com.aulafelis.app.ui.theme.AulaFelisStatusBlue
 import com.aulafelis.app.ui.theme.AulaFelisStatusGreen
 import com.aulafelis.app.ui.theme.AulaFelisStatusOrange
@@ -28,13 +31,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 
 data class OnboardingPage(
     val icon: ImageVector,
     val iconTint: Color,
     val titulo: String,
     val descripcion: String,
-    val detalles: List<Pair<ImageVector, String>> = emptyList()
+    val detalles: List<Pair<ImageVector, String>> = emptyList(),
+    val usarLogo: Boolean = false
 )
 
 @Composable
@@ -50,7 +55,8 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                     Icons.Default.PhoneAndroid to "Accede desde tu celular",
                     Icons.Default.Sync to "Sincronizado en tiempo real",
                     Icons.Default.Lock to "Seguro y confiable"
-                )
+                ),
+                usarLogo = true
             ),
             OnboardingPage(
                 icon = Icons.Default.Dashboard,
@@ -207,12 +213,20 @@ private fun OnboardingPageContent(page: OnboardingPage) {
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                page.icon,
-                contentDescription = null,
-                modifier = Modifier.size(56.dp),
-                tint = page.iconTint
-            )
+            if (page.usarLogo) {
+                Image(
+                    painter = painterResource(Res.drawable.logo_aulafelis),
+                    contentDescription = "AulaFelis",
+                    modifier = Modifier.size(84.dp)
+                )
+            } else {
+                Icon(
+                    page.icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(56.dp),
+                    tint = page.iconTint
+                )
+            }
         }
 
         Spacer(Modifier.height(32.dp))
