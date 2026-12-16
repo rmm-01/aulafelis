@@ -1,7 +1,7 @@
 package com.aulafelis.app.ui.auth
 
 import androidx.compose.animation.*
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -20,8 +20,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalFocusManager
@@ -57,29 +55,8 @@ fun LoginScreen(
         if (uiState.isSuccess) onLoginSuccess()
     }
 
-    // animateFloatAsState solo anima cuando el targetValue cambia: en la primera
-    // composición se inicializa directamente en el destino. Con el target fijo en 1f
-    // estas tres animaciones no corrían nunca. El flag arranca en false y se enciende
-    // tras la primera composición, que es lo que produce la transición de entrada.
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-
-    val logoAlpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(800, easing = EaseOutCubic),
-        label = "logoAlpha"
-    )
-    val logoScale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.85f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "logoScale"
-    )
-    val cardAlpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = tween(600, delayMillis = 300, easing = EaseOutCubic),
-        label = "cardAlpha"
-    )
-
+    // Sin animación de entrada: el contenido se dibuja desde el primer frame. La
+    // transparencia inicial hacía que capturas y GIF mostraran la pantalla vacía.
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -106,10 +83,7 @@ fun LoginScreen(
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .padding(bottom = 32.dp)
-                    .alpha(logoAlpha)
-                    .scale(logoScale)
+                modifier = Modifier.padding(bottom = 32.dp)
             ) {
                 Image(
                     painter = painterResource(Res.drawable.logo_aulafelis),
@@ -127,9 +101,7 @@ fun LoginScreen(
             }
 
             Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .alpha(cardAlpha),
+                modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.extraLarge,
                 elevation = CardDefaults.cardElevation(6.dp),
                 colors = CardDefaults.cardColors(
