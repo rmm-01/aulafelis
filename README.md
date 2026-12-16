@@ -4,6 +4,8 @@ App **Android** de **gestión académica** para instituciones educativas, escrit
 
 Proyecto de portafolio con marca genérica, arquitectura propia y sin datos ni servicios de una institución real.
 
+[![CI](https://github.com/rmm-01/aulafelis/actions/workflows/ci.yml/badge.svg)](https://github.com/rmm-01/aulafelis/actions/workflows/ci.yml)
+
 ## Probar ahora
 
 - **APK demo (Android 8+)**: [descargar la última release](https://github.com/rmm-01/aulafelis/releases/latest). Corre 100 % local con datos ficticios, sin backend ni API keys.
